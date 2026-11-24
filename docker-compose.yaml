@@ -1,0 +1,11 @@
+services:
+  deviantart-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # A home or office connection needs no proxy, so leave this unset.
+      # DeviantArt refuses cloud servers (AWS, Google Cloud): on one, set a residential proxy.
+      # - DEVIANTART_PROXY=http://user:pass@host:port
